@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - Maharshi School</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+
+<div class="logo">
+<img src="logo.png">
+<h2>Maharshi School</h2>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="academics.html">Academics</a>
+<a href="admissions.html">Admissions</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+ <button class="apply-btn" onclick="scrollForm()">Apply Now</button>
+
+</header>
+
+
+<!-- Gallery Intro -->
+<section class="gallery-intro">
+
+<h1>School Gallery</h1>
+<p>
+Explore moments from our school life including campus activities,
+classroom learning, sports competitions and cultural programs.
+</p>
+
+</section>
+
+
+<!-- Gallery Grid -->
+<section class="gallery">
+
+<div class="gallery-grid">
+
+<img src="gallery 6.jpg" onclick="openImage(this)">
+<img src="gallery 1.jpg" onclick="openImage(this)">
+<img src="play.jpg" onclick="openImage(this)">
+
+<img src="liberay.jpg" onclick="openImage(this)">
+<img src="gallery 2.jpg" onclick="openImage(this)">
+<img src="gallery 4.jpg" onclick="openImage(this)">
+
+<img src="computer.jpg" onclick="openImage(this)">
+<img src="gallery 3.jpg" onclick="openImage(this)">
+<img src="gallery 5.jpeg" onclick="openImage(this)">
+<img src="science.jpg" onclick="openImage(this)">
+<img src="teacher.jpg" onclick="openImage(this)">
+<img src="high.png" onclick="openImage(this)">
+
+</div>
+
+</section>
+
+
+<!-- Lightbox Preview -->
+<div id="lightbox" onclick="closeImage()">
+<img id="lightbox-img">
+</div>
+
+
+<!-- Footer -->
+<footer>
+
+<p>
+Maharshi School, Hyderabad <br>
+9876543210 <br>
+info@maharshischool.com<br>
+ Follow us: Facebook | Instagram | YouTube
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

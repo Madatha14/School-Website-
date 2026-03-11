@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions - Maharshi School</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="logo">
+        <img src="logo.png">
+        <h2>Maharshi School</h2>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <button class="apply-btn" onclick="scrollForm()">Apply Now</button>
+</header>
+
+
+<!-- Admission Introduction -->
+
+<section class="admission-intro">
+
+<div class="intro-text">
+
+<h1>Admissions Open</h1>
+
+<p>
+Maharshi School welcomes students from Primary to High School.
+Our admission process is simple and transparent for parents.
+Follow the steps below to apply for admission.
+</p>
+
+<button onclick="scrollForm()">Apply for Admission</button>
+
+</div>
+
+</section>
+
+
+<!-- Admission Process -->
+
+<section class="admission-process">
+
+<h2>Admission Process</h2>
+
+<div class="process-container">
+
+<div class="process-card">
+<h3>Step 1</h3>
+<p>Fill the Admission Form</p>
+</div>
+
+<div class="process-card">
+<h3>Step 2</h3>
+<p>Submit Required Documents</p>
+</div>
+
+<div class="process-card">
+<h3>Step 3</h3>
+<p>Attend Interview or Test</p>
+</div>
+
+<div class="process-card">
+<h3>Step 4</h3>
+<p>Admission Confirmation</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Required Documents -->
+
+<section class="documents">
+
+<h2>Required Documents</h2>
+
+<div class="doc-container">
+
+<div class="doc-card">
+<h3>Birth Certificate</h3>
+</div>
+
+<div class="doc-card">
+<h3>Previous School Certificate</h3>
+</div>
+
+<div class="doc-card">
+<h3>Passport Size Photos</h3>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Admission Form -->
+
+<section class="admission-form" id="form">
+
+<h2>Online Admission Form</h2>
+
+<form id="admissionForm">
+
+<input type="text" id="studentName" placeholder="Student Name">
+<div class="error" id="studentError"></div>
+
+<input type="text" id="parentName" placeholder="Parent Name">
+<div class="error" id="parentError"></div>
+
+<input type="email" id="email" placeholder="Email">
+<div class="error" id="emailError"></div>
+
+<input type="text" id="phone" placeholder="Phone Number">
+<div class="error" id="phoneError"></div>
+
+<select id="class">
+<option value="">Class Applying For</option>
+<option>Primary</option>
+<option>Middle School</option>
+<option>High School</option>
+</select>
+<div class="error" id="classError"></div>
+
+<button type="submit">Submit Application</button>
+
+<div class="success" id="successMsg"></div>
+
+</form>
+
+</section>
+<!-- Footer -->
+<footer>
+
+<p>
+Maharshi School, Hyderabad <br>
+9876543210 <br>
+info@maharshischool.com<br>
+ Follow us: Facebook | Instagram | YouTube
+</p>
+
+</footer>
+
+<script>
+
+document.getElementById("admissionForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let studentName = document.getElementById("studentName");
+let parentName = document.getElementById("parentName");
+let email = document.getElementById("email");
+let phone = document.getElementById("phone");
+let classSelect = document.getElementById("class");
+
+let valid = true;
+
+let namePattern = /^[A-Za-z\s]+$/;
+let emailPattern = /^[a-zA-Z][a-zA-Z0-9._]*@[a-zA-Z]+\.[a-z]{2,}$/;
+let phonePattern = /^[6-9][0-9]{9}$/;
+
+
+/* Student Name */
+
+if(studentName.value.trim() === "")
+{
+document.getElementById("studentError").innerText="Enter student name";
+studentName.classList.add("error-border");
+valid=false;
+}
+else if(!namePattern.test(studentName.value))
+{
+document.getElementById("studentError").innerText="Student name should contain letters only";
+studentName.classList.add("error-border");
+valid=false;
+}
+else
+{
+document.getElementById("studentError").innerText="";
+studentName.classList.remove("error-border");
+}
+
+
+/* Parent Name */
+
+if(parentName.value.trim() === "")
+{
+document.getElementById("parentError").innerText="Enter parent name";
+parentName.classList.add("error-border");
+valid=false;
+}
+else if(!namePattern.test(parentName.value))
+{
+document.getElementById("parentError").innerText="Parent name should contain letters only";
+parentName.classList.add("error-border");
+valid=false;
+}
+else
+{
+document.getElementById("parentError").innerText="";
+parentName.classList.remove("error-border");
+}
+
+
+/* Email */
+
+if(email.value.trim() === "")
+{
+document.getElementById("emailError").innerText="Enter email";
+email.classList.add("error-border");
+valid=false;
+}
+else if(!emailPattern.test(email.value))
+{
+document.getElementById("emailError").innerText="Enter valid email";
+email.classList.add("error-border");
+valid=false;
+}
+else
+{
+document.getElementById("emailError").innerText="";
+email.classList.remove("error-border");
+}
+
+
+/* Phone */
+
+if(phone.value.trim() === ""){
+document.getElementById("phoneError").innerText="Enter phone number";
+phone.classList.add("error-border");
+valid=false;
+}
+else if(!phonePattern.test(phone.value)){
+document.getElementById("phoneError").innerText="Phone must be 10 digits starting with 6-9";
+phone.classList.add("error-border");
+valid=false;
+}
+else{
+document.getElementById("phoneError").innerText="";
+phone.classList.remove("error-border");
+}
+
+
+/* Class */
+
+if(classSelect.value === ""){
+document.getElementById("classError").innerText="Please select class";
+classSelect.classList.add("error-border");
+valid=false;
+}
+else{
+document.getElementById("classError").innerText="";
+classSelect.classList.remove("error-border");
+}
+
+
+/* Success */
+
+if(valid){
+document.getElementById("successMsg").innerText="Admission form submitted successfully!";
+document.getElementById("admissionForm").reset();
+}
+
+});
+
+</script>
+
+</body>
+</html>
